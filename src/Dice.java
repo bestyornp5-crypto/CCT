@@ -3,6 +3,10 @@
 // (total, double, extra turn). The dice values can only change through Roll().
 
 public class Dice{
+  // the lowest and highest number a die can roll
+  private final static int MIN_ROLL = 1;
+  private final static int MAX_ROLL = 6;
+
   // the value showing on each die (1 to 6)
   private int die1;
   private int die2;
@@ -19,8 +23,8 @@ public class Dice{
   /* Rolls both dice. Each die gets its own random number from 1 to 6
    * using the Math.random() formula from Lesson 6 (min = 1, max = 6). */
   public void Roll(){
-    die1 = (int)(Math.random()*((6-1)+1))+1;
-    die2 = (int)(Math.random()*((6-1)+1))+1;
+    die1 = (int)(Math.random()*((MAX_ROLL-MIN_ROLL)+1))+MIN_ROLL;
+    die2 = (int)(Math.random()*((MAX_ROLL-MIN_ROLL)+1))+MIN_ROLL;
   }
   
   // DEVELOPED BY: ARAV
@@ -59,30 +63,20 @@ public class Dice{
   }
   
   // DEVELOPED BY: ARAV
-  /* Checks if this roll gives the player another turn (any double).
-   * Kept as its own method so if the extra turn rule changes,
+  /* Checks if this roll gives the player another turn (any double, or a 1-6
+   * in either order). Kept as its own method so if the extra turn rule changes,
    * only this method needs to change.
    * @return - true if the player gets another turn, false if not. */
   public boolean GivesExtraTurn(){
-    if(IsDouble() || IsOneAndSix()){
+    if(IsDouble()){
+      return true;
+    }
+    // a 1 and a 6, in either order
+    else if((die1 == MIN_ROLL && die2 == MAX_ROLL) || (die1 == MAX_ROLL && die2 == MIN_ROLL)){
       return true;
     }
     else{
       return false;
     }
   }
-  // Checks whether the roll allows a horse to leave the base.
-  public boolean CanLeaveBase() {
-
-    return IsDouble() || IsOneAndSix();
-  }
-
-
-  // Checks whether the two dice show 1 and 6,
-// regardless of their order.
-  public boolean IsOneAndSix() {
-
-    return (die1 == 1 && die2 == 6)
-            || (die1 == 6 && die2 == 1);
-  }
-}   
+}

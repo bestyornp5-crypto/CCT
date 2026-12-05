@@ -1,276 +1,113 @@
+// Programmer: Delta
+
+/**
+ * Manages turn order, extra turns, win conditions, and final player rankings
+ * for a multiplayer board game without handling console output directly.
+ */
 public class TurnManager {
-
-    // ==========================================
-    // ATTRIBUTES
-    // ==========================================
-
     private Player[] players;
-
     private int currentPlayerIndex;
-    private int totalTurns;
-    private int consecutiveDoubles;
-
     private boolean extraTurn;
-    private boolean turnInProgress;
-    private boolean gameOver;
+    private int rankCounter;
 
-    private Player winner;
-
-
-    // ==========================================
-    // CONSTRUCTOR
-    // ==========================================
-
+    /**
+     * Constructs a new {@code TurnManager} for the given array of players.
+     *
+     * @param players the array of participating players in turn order
+     */
     public TurnManager(Player[] players) {
-
-        if (players == null || players.length < 2) {
-            throw new IllegalArgumentException(
-                    "A game requires at least two players."
-            );
-        }
-
-        this.players = new Player[players.length];
-
-        for (int i = 0; i < players.length; i++) {
-
-            if (players[i] == null) {
-                throw new IllegalArgumentException(
-                        "Player cannot be null."
-                );
-            }
-
-            this.players[i] = players[i];
-        }
-
+        this.players = players;
         this.currentPlayerIndex = 0;
-        this.totalTurns = 0;
-        this.consecutiveDoubles = 0;
-
         this.extraTurn = false;
-        this.turnInProgress = false;
-        this.gameOver = false;
-
-        this.winner = null;
+        this.rankCounter = 1;
     }
 
-
-    // ==========================================
-    // TURN LIFECYCLE
-    // ==========================================
-
-    // Begins a new turn.
+    /**
+     * Returns the player whose turn is currently active.
+     *
+     * @return the current active {@link Player}
+     */
     public Player StartTurn() {
-
-        if (gameOver) {
-            throw new IllegalStateException(
-                    "The game has already ended."
-            );
-        }
-
-        if (turnInProgress) {
-            throw new IllegalStateException(
-                    "A turn is already in progress."
-            );
-        }
-
-        turnInProgress = true;
-
-        return GetCurrentPlayer();
-    }
-
-
-    // Completes the current turn.
-    public void EndTurn() {
-
-        if (gameOver) {
-            throw new IllegalStateException(
-                    "The game has already ended."
-            );
-        }
-
-        if (!turnInProgress) {
-            throw new IllegalStateException(
-                    "No active turn to complete."
-            );
-        }
-
-        totalTurns++;
-
-        turnInProgress = false;
-
-        if (!extraTurn) {
-
-            MoveToNextPlayer();
-
-            consecutiveDoubles = 0;
-
-        } else {
-
-            extraTurn = false;
-        }
-    }
-
-
-    // ==========================================
-    // DICE MANAGEMENT
-    // ==========================================
-
-    // Processes the result of a dice roll.
-    public void RegisterDiceRoll(Dice dice) {
-
-        if (dice == null) {
-            throw new IllegalArgumentException(
-                    "Dice cannot be null."
-            );
-        }
-
-        if (!turnInProgress) {
-            throw new IllegalStateException(
-                    "Cannot register a roll outside an active turn."
-            );
-        }
-
-        if (dice.IsDouble()) {
-
-            consecutiveDoubles++;
-
-            extraTurn = true;
-
-        } else {
-
-            consecutiveDoubles = 0;
-
-            extraTurn = false;
-        }
-    }
-
-
-    // ==========================================
-    // PLAYER ROTATION
-    // ==========================================
-
-    private void MoveToNextPlayer() {
-
-        currentPlayerIndex =
-                (currentPlayerIndex + 1) % players.length;
-    }
-
-
-    // ==========================================
-    // GAME STATE
-    // ==========================================
-
-    // Declares a winner and terminates the game.
-    public void DeclareWinner(Player player) {
-
-        if (player == null) {
-            throw new IllegalArgumentException(
-                    "Winner cannot be null."
-            );
-        }
-
-        if (gameOver) {
-            throw new IllegalStateException(
-                    "The game has already ended."
-            );
-        }
-
-        boolean validPlayer = false;
-
-        for (int i = 0; i < players.length; i++) {
-
-            if (players[i] == player) {
-                validPlayer = true;
-                break;
-            }
-        }
-
-        if (!validPlayer) {
-            throw new IllegalArgumentException(
-                    "Winner does not belong to this game."
-            );
-        }
-
-        winner = player;
-        gameOver = true;
-        turnInProgress = false;
-        extraTurn = false;
-    }
-
-
-    // ==========================================
-    // GETTERS
-    // ==========================================
-
-    public Player GetCurrentPlayer() {
-
         return players[currentPlayerIndex];
     }
 
-
-    public int GetCurrentPlayerIndex() {
-
-        return currentPlayerIndex;
+    /**
+     * Evaluates a dice roll to determine whether the current player earns an extra turn.
+     * @param dice the {@link Dice} result to inspect for an extra-turn condition
+     */
+    public void RegisterDiceRoll(Dice dice) {
+        // Check if the dice roll grants an extra turn (e.g., doubles or a 1-6 combination)
+        if (dice.GivesExtraTurn()) {
+            this.extraTurn = true;
+        } else {
+            this.extraTurn = false;
+        }
     }
 
-
-    public int GetTotalTurns() {
-
-        return totalTurns;
-    }
-
-
-    public int GetConsecutiveDoubles() {
-
-        return consecutiveDoubles;
-    }
-
-
+    /**
+     * Indicates whether the current player has an extra turn pending.
+     * @return - true if an extra turn is active; {@code false} otherwise
+     */
     public boolean HasExtraTurn() {
-
-        return extraTurn;
+        return this.extraTurn;
     }
 
-
-    public boolean IsTurnInProgress() {
-
-        return turnInProgress;
+    /**
+     * Ends the current turn, advancing to the next unfinished player unless an extra
+     * turn was granted (in which case the turn stays with the current player and the
+     * extra-turn flag is reset).
+     */
+    public void EndTurn() {
+        if (!extraTurn) {
+            // Move to the next active player who has not yet finished
+            do {
+                currentPlayerIndex = (currentPlayerIndex + 1) % players.length;
+            } while (players[currentPlayerIndex].HasFinished() && !IsGameOver());
+        } else {
+            // Keep the current player's turn, but reset the flag for the next roll
+            this.extraTurn = false;
+        }
     }
 
-
+    /**
+     * Checks whether the game has reached its end condition.
+     *
+     * @return {@code true} if at least three players have finished (leaving at most one
+     *         player still active); {@code false} otherwise
+     */
     public boolean IsGameOver() {
-
-        return gameOver;
+        int finishedCount = 0;
+        for (Player p : players) {
+            if (p.HasFinished()) {
+                finishedCount++;
+            }
+        }
+        // The game ends once at least 3 players have finished (or only 1 remains unfinished)
+        return finishedCount >= 3;
     }
 
-
-    public Player GetWinner() {
-
-        return winner;
+    /**
+     * Assigns the next available rank to a player who has just finished.
+     *
+     * @param player the {@link Player} who completed the game
+     */
+    public void DeclareWinner(Player player) {
+        if (!player.HasFinished()) {
+            player.SetRank(rankCounter);
+            rankCounter++;
+        }
     }
 
-
-    public int GetNumberOfPlayers() {
-
-        return players.length;
+    /**
+     * Finalizes rank assignments for any remaining unfinished players when the game ends.
+     */
+    public void PrintFinalRankings() {
+        // Assign subsequent ranks to any players who have not finished when the game ends
+        for (Player p : players) {
+            if (!p.HasFinished()) {
+                p.SetRank(rankCounter);
+                rankCounter++;
+            }
+        }
     }
-
-
-    // ==========================================
-    // RESET
-    // ==========================================
-
-    public void Reset() {
-
-        currentPlayerIndex = 0;
-        totalTurns = 0;
-        consecutiveDoubles = 0;
-
-        extraTurn = false;
-        turnInProgress = false;
-        gameOver = false;
-
-        winner = null;
-    }
-
 }

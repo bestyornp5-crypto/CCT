@@ -5,16 +5,34 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="812123c9-08e8-4bbc-bc96-6be2651b2d37" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/CCT.iml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/.gitignore" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/CCT.iml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/modules.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/modules.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/CCT/Board.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/CCT/Board.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/CCT/Dice.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/CCT/Dice.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/CCT/Displayer.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/CCT/Displayer.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/CCT/Horse.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/CCT/Horse.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/CCT/LadderSquare.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/CCT/LadderSquare.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/CCT/LudoGame.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/CCT/LudoSys.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/CCT/LudoSys.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/CCT/NormalSquare.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/CCT/NormalSquare.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/CCT/Player.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/CCT/Player.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/CCT/Square.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/CCT/Square.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/CCT/StartSquare.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/CCT/StartSquare.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/CCT/TopSquare.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/CCT/TopSquare.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/CCT/TurnManager.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/CCT/TurnManager.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/Board.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/Dice.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/Dice.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/Displayer.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/Displayer.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/Horse.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/Horse.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/LadderSquare.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/LadderSquare.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/LudoGame.java" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/src/LudoSys.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/LudoSys.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/Main.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/Main.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/NormalSquare.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/NormalSquare.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/Player.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/Player.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/Square.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/Square.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/StartSquare.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/StartSquare.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/TopSquare.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/TopSquare.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/TurnManager.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/TurnManager.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -34,6 +52,9 @@
   <component name="MarkdownSettingsMigration">
     <option name="stateVersion" value="1" />
   </component>
+  <component name="ProblemsViewState">
+    <option name="selectedTabId" value="ProjectErrors" />
+  </component>
   <component name="ProjectId" id="3LyB0PkmfpSKgewJAMZRqKjWf7N" />
   <component name="ProjectViewState">
     <option name="hideEmptyMiddlePackages" value="true" />
@@ -43,7 +64,8 @@
   "keyToString": {
     "RunOnceActivity.OpenProjectViewOnStart": "true",
     "RunOnceActivity.ShowReadmeOnStart": "true",
-    "SHARE_PROJECT_CONFIGURATION_FILES": "true"
+    "SHARE_PROJECT_CONFIGURATION_FILES": "true",
+    "last_opened_file_path": "D:/Tester"
   }
 }]]></component>
   <component name="SpellCheckerSettings" RuntimeDictionaries="0" Folders="0" CustomDictionaries="0" DefaultDictionary="application-level" UseSingleDictionary="true" transferred="true" />
